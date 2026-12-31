@@ -1,0 +1,17 @@
+// Generate the Prisma client (the code we use to talk to the database)
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Connect to MongoDB using the link in the .env file
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+// A "User" table (collection) with these fields
+model User {
+  id   String @id @default(auto()) @map("_id") @db.ObjectId // unique id made by MongoDB
+  name String // user's names
+  dob  String // date of birth, saved like "2000-01-31"
+}
